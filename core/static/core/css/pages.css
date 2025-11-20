@@ -1,0 +1,122 @@
+/* ================= PAGE CONTAINER ================= */
+.page-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.page-container h2 {
+    color: #1e90ff;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+.contact-details {
+    list-style: none;      /* removes bullets */
+    padding: 0;            /* removes default left padding */
+    margin-bottom: 8px;             /* optional: remove default margin */
+
+}
+
+.page-container h3 {
+    color: #1e90ff;
+    font-size: 22px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.page-container p, .page-container ul {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.page-container ul li {
+    margin-bottom: 8px;
+    
+}
+
+/* ================= CONTACT FORM ================= */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.contact-form label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+    color: #333;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 95%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #1e90ff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(30,144,255,0.4);
+}
+
+.contact-form button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background-color: #1e90ff;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button[type="submit"]:hover {
+    background-color: #0077cc;
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode .page-container {
+    background-color: #1e1e1e;
+    color: #eee;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+body.dark-mode .page-container h2,
+body.dark-mode .page-container h3 {
+    color: #4da6ff;
+}
+
+body.dark-mode .contact-form input,
+body.dark-mode .contact-form textarea {
+    background-color: #2c2c2c;
+    border: 1px solid #555;
+    color: #eee;
+}
+
+body.dark-mode .contact-form input:focus,
+body.dark-mode .contact-form textarea:focus {
+    border-color: #1e90ff;
+}
+
+body.dark-mode .contact-form button[type="submit"] {
+    background-color: #1e90ff;
+}

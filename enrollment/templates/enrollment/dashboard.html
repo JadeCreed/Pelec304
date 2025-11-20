@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'enrollment/css/enrollment.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>My Enrollment Profile</h2>
+
+    <div class="profile-card">
+    <ul class="profile-details">
+        <li><strong>Full Name:</strong> {{ student.first_name }} {{ student.last_name }}</li>
+        <li><strong>Date of Birth:</strong> {{ student.dob }}</li>
+        <li><strong>Email:</strong> {{ student.email }}</li>
+        <li><strong>Phone:</strong> {{ student.phone }}</li>
+        {% if student.parent_set.exists %}
+            {% with parent=student.parent_set.first %}
+                <li><strong>Guardian Name:</strong> {{ parent.first_name }} {{ parent.last_name }}</li>
+                <li><strong>Guardian Email:</strong> {{ parent.email }}</li>
+                <li><strong>Guardian Phone:</strong> {{ parent.phone }}</li>
+            {% endwith %}
+        {% endif %}
+        <!-- Add additional fields here if needed -->
+    </ul>
+
+    <a href="{% url 'student_form' %}" class="edit-button">Edit</a>
+</div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enrollment System</title>
+    <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="{% url 'home' %}" class="brand-title">EnrollmentSys</a>
+    </div>
+
+    <div class="nav-center">
+        <ul class="breadcrumb">
+            <li class="{% if request.path == '/' %}active{% endif %}">
+                <a href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="{% if request.path == '/about/' %}active{% endif %}">
+                <a href="{% url 'about' %}">About</a>
+            </li>
+            <li class="{% if request.path == '/contact/' %}active{% endif %}">
+                <a href="{% url 'contact' %}">Contact</a>
+            </li>
+
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'student_form' %}" class="enroll-link" data-auth="true">Enroll</a></li>
+            {% else %}
+                <li><a href="#" class="enroll-link" data-auth="false">Enroll</a></li>
+            {% endif %}
+
+        </ul>
+    </div>
+
+    <div class="nav-right">
+        {% if user.is_authenticated %}
+            <span class="welcome-text">Welcome, {{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="nav-link">Login</a>
+            <a href="{% url 'register' %}" class="nav-link">Register</a>
+        {% endif %}
+        <button id="mode-toggle">🌙</button>
+    </div>
+</nav>
+
+<!-- ================= CONTENT ================= -->
+<main class="content">
+    {% block content %}
+    <h1>Welcome to Enrollment System</h1>
+    <p>You can learn about our enrollment process here.</p>
+    <p>Please login or register to start your enrollment.</p>
+    {% endblock %}
+</main>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+const toggleBtn = document.getElementById('mode-toggle');
+const body = document.body;
+
+// Load saved theme
+if (localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark-mode');
+    toggleBtn.textContent = '🌞';
+}
+
+// Toggle dark/light mode
+toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('dark-mode');
+    if (body.classList.contains('dark-mode')) {
+        toggleBtn.textContent = '🌞';
+        localStorage.setItem('theme', 'dark');
+    } else {
+        toggleBtn.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const enrollLinks = document.querySelectorAll('.enroll-link');
+
+    enrollLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const isAuth = link.getAttribute('data-auth') === 'true';
+            if (!isAuth) {
+                e.preventDefault();
+                alert("You need to login first to enroll!");
+                window.location.href = "{% url 'login' %}";
+            }
+        });
+    });
+});
+
+</script>
+
+</body>
+</html>
