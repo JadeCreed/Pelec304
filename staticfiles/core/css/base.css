@@ -1,0 +1,302 @@
+/* ================= GENERAL ================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f6fa;
+    color: #333;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e90ff;
+    padding: 15px 30px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    flex-wrap: nowrap;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-left .brand-title {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+
+.nav-center {
+    flex: 1 1 auto;        /* allow center to expand */
+    display: flex;
+    justify-content: center;
+    min-width: 0;          /* prevent collapse on small screens */
+}
+
+.nav-center ul.breadcrumb {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;   /* prevent wrapping */
+}
+
+.nav-center ul.breadcrumb li {
+    font-weight: 500;
+    color: #e0e0e0;
+}
+
+.nav-center ul.breadcrumb li a {
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-center ul.breadcrumb li a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.nav-center ul.breadcrumb li.active {
+    color: white;
+    font-weight: bold;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;        /* prevent shrinking */
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+.welcome-text {
+    font-weight: 500;
+}
+
+/* DARK/LIGHT MODE BUTTON */
+#mode-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* ================= CONTENT ================= */
+main.content {
+    max-width: 800px;
+    margin: 60px auto;
+    text-align: center;
+    padding: 0 20px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+main.content h1 {
+    font-size: 38px;
+    margin-bottom: 25px;
+    color: #1e90ff;
+}
+
+main.content p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* ================= PAGE CONTAINER ================= */
+.page-container {
+    width: 90%;
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 40px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.page-container h2 {
+    color: #1e90ff;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.page-container h3 {
+    color: #1e90ff;
+    font-size: 22px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.page-container p, .page-container ul {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.page-container ul.contact-details {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.page-container ul.contact-details li {
+    margin-bottom: 8px;
+}
+
+/* ================= CONTACT FORM ================= */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.contact-form label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+    color: #333;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 95%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #1e90ff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(30,144,255,0.4);
+}
+
+.contact-form button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    background-color: #1e90ff;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact-form button[type="submit"]:hover {
+    background-color: #0077cc;
+}
+
+/* ================= DARK MODE ================= */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode main.content {
+    color: #e0e0e0;
+}
+
+body.dark-mode .navbar {
+    background-color: #1a1a1a;
+    color: #fff;
+}
+
+body.dark-mode .nav-center ul.breadcrumb li {
+    color: #bbb;
+}
+
+body.dark-mode .nav-center ul.breadcrumb li a {
+    color: #bbb;
+}
+
+body.dark-mode .nav-center ul.breadcrumb li.active {
+    color: #fff;
+}
+
+body.dark-mode .nav-link {
+    color: #fff;
+}
+
+body.dark-mode .nav-link:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+/* Forms */
+body.dark-mode .contact-form input,
+body.dark-mode .contact-form textarea {
+    background-color: #2c2c2c;
+    border: 1px solid #555;
+    color: #fff;
+}
+
+body.dark-mode .contact-form input:focus,
+body.dark-mode .contact-form textarea:focus {
+    border-color: #1e90ff;
+}
+
+body.dark-mode .contact-form button[type="submit"] {
+    background-color: #1e90ff;
+}
+
+body.dark-mode .page-container {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+body.dark-mode .page-container h2,
+body.dark-mode .page-container h3 {
+    color: #4da6ff;
+}
+
+body.dark-mode label {
+    color: #fff;
+}
+
+/* ================= RESPONSIVE ================= */
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-center {
+        justify-content: flex-start;
+        margin-top: 10px;
+    }
+
+    .nav-center ul.breadcrumb {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
